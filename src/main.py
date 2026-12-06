@@ -1,4 +1,5 @@
 """FastAPI app for AI Business Store."""
+import os
 import copy, uuid
 from fastapi import FastAPI
 from fastapi.responses import FileResponse, JSONResponse
@@ -63,7 +64,7 @@ def get_order(oid: str):
 
 @app.get("/store")
 def storefront():
-    return FileResponse("static/index.html")
+    return FileResponse(os.path.join(os.path.dirname(__file__), "..", "static", "index.html"))
 
 @app.get("/")
 def root():
